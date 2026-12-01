@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Customer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: grid;
+            place-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #526170;
+        }
+
+        .signup-card {
+            width: min(100%, 585px);
+            padding: 32px 30px 28px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 7px 20px rgba(34, 52, 70, .12);
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 17px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #304558;
+            font-size: 35px;
+            line-height: 1.2;
+        }
+
+        .form-field {
+            display: block;
+            margin-top: 18px;
+            color: #526170;
+            font-size: 15px;
+        }
+
+        .form-field input {
+            display: block;
+            width: 100%;
+            height: 48px;
+            margin-top: 9px;
+            padding: 0 12px;
+            border: 1px solid #d5dee6;
+            border-radius: 7px;
+            outline: 0;
+            color: #17202a;
+            font-size: 16px;
+        }
+
+        .form-field input::placeholder {
+            color: #68727b;
+        }
+
+        .form-field input:focus {
+            border-color: #318ed7;
+            box-shadow: 0 0 0 2px rgba(49, 142, 215, .15);
+        }
+
+        .form-field input[name="username"],
+        .form-field input[type="password"] {
+            background: #e7f0fc;
+        }
+
+        .phone-input {
+            display: flex;
+            margin-top: 9px;
+            border: 1px solid #d5dee6;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .phone-input:focus-within {
+            border-color: #318ed7;
+            box-shadow: 0 0 0 2px rgba(49, 142, 215, .15);
+        }
+
+        .country-code {
+            width: 126px;
+            padding: 0 8px 0 10px;
+            border: 0;
+            border-right: 1px solid #d5dee6;
+            outline: 0;
+            background: #e7f0fc;
+            color: #17202a;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .phone-input input {
+            flex: 1;
+            min-width: 0;
+            height: 46px;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .register-button {
+            width: 100%;
+            height: 47px;
+            margin-top: 15px;
+            border: 0;
+            border-radius: 7px;
+            background: #318ed7;
+            color: #fff;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background: #267abd;
+        }
+
+        .login-link {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: 1px solid #318ed7;
+            border-radius: 7px;
+            color: #267abd;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            background: #eef7ff;
+        }
+
+        .server-warning {
+            margin: 0 0 16px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #fff4e5;
+            color: #704b00;
+            line-height: 1.5;
+        }
+
+        .server-warning a {
+            color: #126f9e;
+            font-weight: 700;
+        }
+
+        .register-button:disabled {
+            cursor: not-allowed;
+            opacity: .6;
+        }
+
+        @media (max-width: 520px) {
+            .signup-card {
+                padding: 26px 20px 24px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="signup-card">
+        <header class="page-header">
+            <h1>Register for New Customer</h1>
+        </header>
+
+        <form method="post" action="index.php">
+            <label class="form-field" for="full-name">
+                Full Name
+                <input id="full-name" name="fullname" type="text"
+                       placeholder="Full Name" autocomplete="name" required>
+            </label>
+
+            <label class="form-field" for="emailid">
+                Email
+                <input id="emailid" name="emailid" type="email"
+                       placeholder="Email" autocomplete="email" required>
+            </label>
+
+            <label class="form-field" for="phone">
+                Phone Number
+                <span class="phone-input">
+                    <select class="country-code" id="country-code" name="country_code"
+                            aria-label="Country phone code" autocomplete="tel-country-code">
+                        <option value="+977">🇳🇵 +977</option>
+                        <option value="+91">🇮🇳 +91</option>
+                        <option value="+1">🇺🇸 +1</option>
+                        <option value="+44" selected>🇬🇧 +44</option>
+                        <option value="+61">🇦🇺 +61</option>
+                        <option value="+81">🇯🇵 +81</option>
+                        <option value="+86">🇨🇳 +86</option>
+                    </select>
+                    <input id="phone" name="mobileno" type="tel"
+                           placeholder="Phone Number" autocomplete="tel"
+                           inputmode="tel" required>
+                </span>
+            </label>
+
+            <label class="form-field" for="password">
+                Password
+                <input id="password" name="password" type="password"
+                       placeholder="Password" autocomplete="new-password" required>
+            </label>
+
+            <button class="register-button" type="submit" name="signup" value="1">Register</button>
+            <a class="login-link" href="login.html">Already have an account? Log in</a>
+        </form>
+    </main>
+    <script>
+        if (window.location.protocol === "file:") {
+            const form = document.querySelector(".signup-card form");
+            const warning = document.createElement("p");
+            const link = document.createElement("a");
+            const registerButton = form.querySelector(".register-button");
+
+            warning.className = "server-warning";
+            warning.append("Start Apache in XAMPP, then open this form through ");
+            link.href = "http://localhost/Software%20enginner%20sem%203/signup.html";
+            link.textContent = "the local website";
+            warning.append(link, ". PHP forms cannot run from a file opened directly.");
+            form.prepend(warning);
+            registerButton.disabled = true;
+        }
+    </script>
+</body>
+</html>
