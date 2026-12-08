@@ -69,7 +69,7 @@ return true;
               </form>
               <div class="text-center">
                 <p class="gray_text">For security reasons we don't store your password. Your password will be reset and a new one will be send.</p>
-                <p><a href="#loginform" data-toggle="modal" data-dismiss="modal"><i class="fa fa-angle-double-left" aria-hidden="true"></i> Back to Login</a></p>
+                <p><a href="auth.php?mode=login"><i class="fa fa-angle-double-left" aria-hidden="true"></i> Back to Login</a></p>
               </div>
             </div>
           </div>

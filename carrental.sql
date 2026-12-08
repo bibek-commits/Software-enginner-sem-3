@@ -44,7 +44,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `UserName`, `Password`, `updationDate`) VALUES
-(1, 'admin', '5c428d8875d2948607f3e3fe134d71b4', '2024-05-01 12:22:38');
+(1, 'Admin', '$2y$10$45tv4rloLJhkh7opULn/C.4T6kOC3dppYMTjsuhwc46T2y5tZNUeK', '2024-05-01 12:22:38');
 
 -- --------------------------------------------------------
 
@@ -59,6 +59,9 @@ CREATE TABLE `tblbooking` (
   `VehicleId` int(11) DEFAULT NULL,
   `FromDate` date DEFAULT NULL,
   `ToDate` date DEFAULT NULL,
+  `Address` varchar(255) DEFAULT NULL,
+  `City` varchar(100) DEFAULT NULL,
+  `Country` varchar(100) DEFAULT NULL,
   `message` varchar(255) DEFAULT NULL,
   `Status` int(11) DEFAULT NULL,
   `PostingDate` timestamp NOT NULL DEFAULT current_timestamp(),

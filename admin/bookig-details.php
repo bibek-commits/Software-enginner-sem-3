@@ -114,7 +114,7 @@ echo "<script type='text/javascript'> document.location = 'confirmed-bookings.ph
 
 									<?php 
 $bid=intval($_GET['bid']);
-									$sql = "SELECT tblusers.*,tblbrands.BrandName,tblvehicles.VehiclesTitle,tblbooking.FromDate,tblbooking.ToDate,tblbooking.message,tblbooking.VehicleId as vid,tblbooking.Status,tblbooking.PostingDate,tblbooking.id,tblbooking.BookingNumber,
+									$sql = "SELECT tblusers.*,tblbooking.Address as BookingAddress,tblbooking.City as BookingCity,tblbooking.Country as BookingCountry,tblbrands.BrandName,tblvehicles.VehiclesTitle,tblbooking.FromDate,tblbooking.ToDate,tblbooking.message,tblbooking.VehicleId as vid,tblbooking.Status,tblbooking.PostingDate,tblbooking.id,tblbooking.BookingNumber,
 DATEDIFF(tblbooking.ToDate,tblbooking.FromDate) as totalnodays,tblvehicles.PricePerDay
 									  from tblbooking join tblvehicles on tblvehicles.id=tblbooking.VehicleId join tblusers on tblusers.EmailId=tblbooking.userEmail join tblbrands on tblvehicles.VehiclesBrand=tblbrands.id where tblbooking.id=:bid";
 $query = $dbh -> prepare($sql);
@@ -144,14 +144,14 @@ foreach($results as $result)
 											<td><?php echo htmlentities($result->ContactNo);?></td>
 										</tr>
 											<tr>											
-											<th>Address</th>
-											<td><?php echo htmlentities($result->Address);?></td>
+											<th>Home Address</th>
+											<td><?php echo htmlentities($result->BookingAddress ?? 'Not provided', ENT_QUOTES, 'UTF-8');?></td>
 											<th>City</th>
-											<td><?php echo htmlentities($result->City);?></td>
+											<td><?php echo htmlentities($result->BookingCity ?? 'Not provided', ENT_QUOTES, 'UTF-8');?></td>
 										</tr>
 											<tr>											
 											<th>Country</th>
-											<td colspan="3"><?php echo htmlentities($result->Country);?></td>
+											<td colspan="3"><?php echo htmlentities($result->BookingCountry ?? 'Not provided', ENT_QUOTES, 'UTF-8');?></td>
 										</tr>
 
 										<tr>
@@ -172,12 +172,12 @@ foreach($results as $result)
 <tr>
 	<th>Total Days</th>
 	<td><?php echo htmlentities($tdays=$result->totalnodays);?></td>
-	<th>Rent Per Days</th>
-	<td><?php echo htmlentities($ppdays=$result->PricePerDay);?></td>
+	<th>Rent Per Day (£)</th>
+	<td>£<?php echo htmlentities($ppdays=$result->PricePerDay);?></td>
 </tr>
 <tr>
 	<th colspan="3" style="text-align:center">Grand Total</th>
-	<td><?php echo htmlentities($tdays*$ppdays);?></td>
+	<td>£<?php echo htmlentities($tdays*$ppdays);?></td>
 </tr>
 <tr>
 <th>Booking Status</th>

@@ -27,7 +27,7 @@ else{
 <link href="assets/css/font-awesome.min.css" rel="stylesheet">
 
 <!-- SWITCHER -->
-		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css" media="all" />
+		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css?v=3" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/red.css" title="red" media="all" data-default-color="true" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/orange.css" title="orange" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/blue.css" title="blue" media="all" />
@@ -53,7 +53,6 @@ else{
 <body>
 
 <!-- Start Switcher -->
-<?php include('includes/colorswitcher.php');?>
 <!-- /Switcher -->  
         
 <!--Header-->
@@ -162,18 +161,18 @@ foreach($results as $result)
     <th>From Date</th>
     <th>To Date</th>
     <th>Total Days</th>
-    <th>Rent / Day</th>
+    <th>Rent / Day (£)</th>
   </tr>
   <tr>
     <td><?php echo htmlentities($result->VehiclesTitle);?>, <?php echo htmlentities($result->BrandName);?></td>
      <td><?php echo htmlentities($result->FromDate);?></td>
       <td> <?php echo htmlentities($result->ToDate);?></td>
        <td><?php echo htmlentities($tds=$result->totaldays);?></td>
-        <td> <?php echo htmlentities($ppd=$result->PricePerDay);?></td>
+        <td>£<?php echo htmlentities($ppd=$result->PricePerDay);?></td>
   </tr>
   <tr>
     <th colspan="4" style="text-align:center;"> Grand Total</th>
-    <th><?php echo htmlentities($tds*$ppd);?></th>
+    <th>£<?php echo htmlentities($tds*$ppd);?></th>
   </tr>
 </table>
 <hr />

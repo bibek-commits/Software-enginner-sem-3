@@ -55,7 +55,7 @@ $error="Your current password is wrong";
 <link href="assets/css/font-awesome.min.css" rel="stylesheet">
 
 <!-- SWITCHER -->
-		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css" media="all" />
+		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css?v=3" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/red.css" title="red" media="all" data-default-color="true" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/orange.css" title="orange" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/blue.css" title="blue" media="all" />
@@ -105,7 +105,6 @@ return true;
 <body>
 
 <!-- Start Switcher -->
-<?php include('includes/colorswitcher.php');?>
 <!-- /Switcher -->  
         
 <!--Header-->

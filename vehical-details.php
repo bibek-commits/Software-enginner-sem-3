@@ -4,13 +4,27 @@ include('includes/config.php');
 error_reporting(0);
 if(isset($_POST['submit']))
 {
+if(!isset($_SESSION['login']))
+{
+header('Location: auth.php?mode=login');
+exit;
+}
 $fromdate=$_POST['fromdate'];
 $todate=$_POST['todate']; 
 $message=$_POST['message'];
+$country=isset($_POST['country']) && is_string($_POST['country']) ? trim($_POST['country']) : '';
+$city=isset($_POST['city']) && is_string($_POST['city']) ? trim($_POST['city']) : '';
+$address=isset($_POST['address']) && is_string($_POST['address']) ? trim($_POST['address']) : '';
 $useremail=$_SESSION['login'];
 $status=0;
 $vhid=$_GET['vhid'];
 $bookingno=mt_rand(100000000, 999999999);
+if($country==='' || $city==='' || $address==='')
+{
+echo "<script>alert('Please enter your country, city, and home address.');</script>";
+}
+else
+{
 $ret="SELECT * FROM tblbooking where (:fromdate BETWEEN date(FromDate) and date(ToDate) || :todate BETWEEN date(FromDate) and date(ToDate) || date(FromDate) BETWEEN :fromdate and :todate) and VehicleId=:vhid";
 $query1 = $dbh -> prepare($ret);
 $query1->bindParam(':vhid',$vhid, PDO::PARAM_STR);
@@ -22,13 +36,16 @@ $results1=$query1->fetchAll(PDO::FETCH_OBJ);
 if($query1->rowCount()==0)
 {
 
-$sql="INSERT INTO  tblbooking(BookingNumber,userEmail,VehicleId,FromDate,ToDate,message,Status) VALUES(:bookingno,:useremail,:vhid,:fromdate,:todate,:message,:status)";
+$sql="INSERT INTO tblbooking(BookingNumber,userEmail,VehicleId,FromDate,ToDate,Address,City,Country,message,Status) VALUES(:bookingno,:useremail,:vhid,:fromdate,:todate,:address,:city,:country,:message,:status)";
 $query = $dbh->prepare($sql);
 $query->bindParam(':bookingno',$bookingno,PDO::PARAM_STR);
 $query->bindParam(':useremail',$useremail,PDO::PARAM_STR);
 $query->bindParam(':vhid',$vhid,PDO::PARAM_STR);
 $query->bindParam(':fromdate',$fromdate,PDO::PARAM_STR);
 $query->bindParam(':todate',$todate,PDO::PARAM_STR);
+$query->bindParam(':address',$address,PDO::PARAM_STR);
+$query->bindParam(':city',$city,PDO::PARAM_STR);
+$query->bindParam(':country',$country,PDO::PARAM_STR);
 $query->bindParam(':message',$message,PDO::PARAM_STR);
 $query->bindParam(':status',$status,PDO::PARAM_STR);
 $query->execute();
@@ -45,6 +62,7 @@ echo "<script>alert('Something went wrong. Please try again');</script>";
 } }  else{
  echo "<script>alert('Car already booked for these days');</script>"; 
  echo "<script type='text/javascript'> document.location = 'car-listing.php'; </script>";
+}
 }
 
 }
@@ -72,7 +90,7 @@ echo "<script>alert('Something went wrong. Please try again');</script>";
 <link href="assets/css/font-awesome.min.css" rel="stylesheet">
 
 <!-- SWITCHER -->
-		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css" media="all" />
+		<link rel="stylesheet" id="switcher-css" type="text/css" href="assets/switcher/css/switcher.css?v=3" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/red.css" title="red" media="all" data-default-color="true" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/orange.css" title="orange" media="all" />
 		<link rel="alternate stylesheet" type="text/css" href="assets/switcher/css/blue.css" title="blue" media="all" />
@@ -89,7 +107,6 @@ echo "<script>alert('Something went wrong. Please try again');</script>";
 <body>
 
 <!-- Start Switcher -->
-<?php include('includes/colorswitcher.php');?>
 <!-- /Switcher -->  
 
 <!--Header-->
@@ -138,7 +155,7 @@ $_SESSION['brndid']=$result->bid;
       </div>
       <div class="col-md-3">
         <div class="price_info">
-          <p>$<?php echo htmlentities($result->PricePerDay);?> </p>Per Day
+          <p>£<?php echo htmlentities($result->PricePerDay);?> </p>Per Day
          
         </div>
       </div>
@@ -355,6 +372,18 @@ $_SESSION['brndid']=$result->bid;
               <input type="date" class="form-control" name="todate" placeholder="To Date" required>
             </div>
             <div class="form-group">
+              <label>Country:</label>
+              <input type="text" class="form-control" name="country" placeholder="Country" maxlength="100" autocomplete="country-name" required>
+            </div>
+            <div class="form-group">
+              <label>City:</label>
+              <input type="text" class="form-control" name="city" placeholder="City" maxlength="100" autocomplete="address-level2" required>
+            </div>
+            <div class="form-group">
+              <label>Home Address:</label>
+              <textarea rows="3" class="form-control" name="address" placeholder="Home Address" maxlength="255" autocomplete="street-address" required></textarea>
+            </div>
+            <div class="form-group">
               <textarea rows="4" class="form-control" name="message" placeholder="Message" required></textarea>
             </div>
           <?php if($_SESSION['login'])
@@ -363,7 +392,7 @@ $_SESSION['brndid']=$result->bid;
                 <input type="submit" class="btn"  name="submit" value="Book Now">
               </div>
               <?php } else { ?>
-<a href="#loginform" class="btn btn-xs uppercase" data-toggle="modal" data-dismiss="modal">Login For Book</a>
+<a href="auth.php?mode=login" class="btn btn-xs uppercase">Login For Book</a>
 
               <?php } ?>
           </form>
@@ -397,7 +426,7 @@ foreach($results as $result)
             </div>
             <div class="product-listing-content">
               <h5><a href="vehical-details.php?vhid=<?php echo htmlentities($result->id);?>"><?php echo htmlentities($result->BrandName);?> , <?php echo htmlentities($result->VehiclesTitle);?></a></h5>
-              <p class="list-price">$<?php echo htmlentities($result->PricePerDay);?></p>
+              <p class="list-price">£<?php echo htmlentities($result->PricePerDay);?></p>
           
               <ul class="features_list">
                 
